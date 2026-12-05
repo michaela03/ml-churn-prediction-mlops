@@ -1,24 +1,24 @@
-"""Обучение на модели, Cross-Validation, Hyperparameter Tuning и MLflow проследяване.
+"""Model Training, Cross-Validation, Hyperparameter Tuning, and MLflow Tracking.
 
 Issue #3:
-- Baseline модел (Logistic Regression).
-- Сравнение на Random Forest, XGBoost и LightGBM чрез 5-Fold Stratified Cross-Validation.
-- Логване на параметри, метрики и модели в MLflow.
+- Train a Logistic Regression baseline model.
+- Compare Random Forest, XGBoost, and LightGBM using 5-Fold Stratified Cross-Validation.
+- Log parameters, metrics, and model artifacts with MLflow.
 
 Issue #4:
-- Hyperparameter Tuning с RandomizedSearchCV или Optuna (фокус върху F1-score и ROC-AUC).
-- Запазване на финалния модел.
+- Perform hyperparameter tuning with RandomizedSearchCV or Optuna (focusing on F1-score and ROC-AUC).
+- Save the final tuned model.
 """
 
 
 def train_and_compare_models() -> None:
-    """Обучава и сравнява модели с 5-Fold Stratified CV и MLflow."""
-    raise NotImplementedError("TODO (Issue #3): Имплементирай обучението и MLflow експериментите.")
+    """Train and compare models using 5-Fold Stratified CV and MLflow tracking."""
+    raise NotImplementedError("TODO (Issue #3): Implement model training and MLflow experiments.")
 
 
 def tune_best_model() -> None:
-    """Извършва Hyperparameter Tuning на най-добрия модел."""
-    raise NotImplementedError("TODO (Issue #4): Имплементирай Hyperparameter Tuning.")
+    """Tune hyperparameters for the best-performing model."""
+    raise NotImplementedError("TODO (Issue #4): Implement hyperparameter tuning.")
 
 
 if __name__ == "__main__":

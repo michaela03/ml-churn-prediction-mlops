@@ -1,8 +1,8 @@
-"""FastAPI сървис за прогнози в реално време.
+"""FastAPI service for real-time churn predictions.
 
 Issue #5:
-- Валидация на входните данни с Pydantic.
-- `/predict` endpoint, връщащ JSON прогноза и вероятност за напускане (Churn).
+- Validate input payloads with Pydantic.
+- Expose a `/predict` endpoint returning the predicted class and churn probability as JSON.
 """
 
 from fastapi import FastAPI
@@ -10,13 +10,13 @@ from pydantic import BaseModel
 
 app = FastAPI(
     title="Telco Customer Churn Prediction API",
-    description="API за предсказване на вероятността за напускане на клиенти.",
+    description="Real-time API for predicting customer churn probability.",
     version="0.1.0",
 )
 
 
 class CustomerFeatures(BaseModel):
-    """TODO (Issue #5): Дефинирай входните полета на клиента според dataset-а."""
+    """TODO (Issue #5): Define customer input fields matching the dataset schema."""
 
     tenure: int
     monthly_charges: float
@@ -24,7 +24,7 @@ class CustomerFeatures(BaseModel):
 
 
 class PredictionResponse(BaseModel):
-    """Схема за отговора от прогнозата."""
+    """Prediction response schema."""
 
     churn_prediction: int
     churn_probability: float
@@ -32,11 +32,11 @@ class PredictionResponse(BaseModel):
 
 @app.get("/health")
 def health_check() -> dict[str, str]:
-    """Проверка на състоянието на услугата."""
+    """Service health check endpoint."""
     return {"status": "ok"}
 
 
 @app.post("/predict", response_model=PredictionResponse)
 def predict(features: CustomerFeatures) -> PredictionResponse:
-    """TODO (Issue #5): Зареди обучения модел и върни реална прогноза."""
-    raise NotImplementedError("TODO (Issue #5): Имплементирай /predict endpoint-а с обучения модел.")
+    """TODO (Issue #5): Load the trained model and return a real prediction."""
+    raise NotImplementedError("TODO (Issue #5): Implement the /predict endpoint using the trained model.")

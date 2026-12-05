@@ -1,22 +1,22 @@
 # Telco Customer Churn Prediction & MLOps
 
-End-to-End Machine Learning система за предсказване на напускащи клиенти (**Telco Customer Churn**) с **MLflow** проследяване, **FastAPI** и **Docker**.
+End-to-End Machine Learning system for predicting customer churn (**Telco Customer Churn**) with **MLflow** experiment tracking, **FastAPI**, and **Docker**.
 
-## Структура на проекта
+## Project Structure
 
 ```text
 ml-churn-prediction-mlops/
 ├── data/
-│   ├── raw/            # Суров dataset
-│   └── processed/      # Обработени данни
+│   ├── raw/            # Raw dataset
+│   └── processed/      # Processed datasets
 ├── notebooks/
 │   └── 01_eda_and_baseline.ipynb
 ├── src/
 │   ├── __init__.py
-│   ├── preprocess.py   # Почистване, Imputation, Scaling, Encoding
-│   ├── train.py        # Обучение, Cross-Validation, Hyperparameter Tuning, MLflow
-│   ├── evaluate.py     # Метрики (F1, ROC-AUC, Confusion Matrix) и графики
-│   └── app.py          # FastAPI сървис за прогнози в реално време
+│   ├── preprocess.py   # Data cleaning, imputation, scaling, encoding
+│   ├── train.py        # Training, cross-validation, hyperparameter tuning, MLflow
+│   ├── evaluate.py     # Metrics (F1, ROC-AUC, Confusion Matrix) and plots
+│   └── app.py          # FastAPI service for real-time predictions
 ├── tests/
 │   └── test_pipeline.py
 ├── Dockerfile
@@ -24,7 +24,7 @@ ml-churn-prediction-mlops/
 └── README.md
 ```
 
-## Настройка на средата
+## Environment Setup
 
 ```bash
 python3 -m venv .venv
@@ -32,22 +32,22 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Roadmap (Стъпки за разработка)
+## Roadmap
 
-Проследявай прогреса в GitHub Project Board-а **Roadmap: Churn Prediction & MLOps**:
+Track progress on the GitHub Project Board **Roadmap: Churn Prediction & MLOps**:
 
-1. **Issue #1:** Настройка на средата и Exploratory Data Analysis (EDA)
-2. **Issue #2:** Изграждане на Data Preprocessing Pipeline (без Data Leakage)
-3. **Issue #3:** Baseline модел и сравнение на алгоритми с K-Fold Cross-Validation
-4. **Issue #4:** Оценка на моделите, Bias-Variance анализ и Hyperparameter Tuning
-5. **Issue #5:** Опаковане на модела с FastAPI и Docker (Deployment)
+1. **Issue #1:** Environment Setup and Exploratory Data Analysis (EDA)
+2. **Issue #2:** Build Data Preprocessing Pipeline (No Data Leakage)
+3. **Issue #3:** Baseline Model and Algorithm Comparison with K-Fold Cross-Validation
+4. **Issue #4:** Model Evaluation, Bias-Variance Analysis, and Hyperparameter Tuning
+5. **Issue #5:** Model Packaging with FastAPI and Docker (Deployment)
 
-## Стартиране на тестове
+## Running Tests
 
 ```bash
 pytest
 ```
 
-## Лиценз
+## License
 
-Този проект се разпространява под [MIT License](LICENSE).
+This project is licensed under the [MIT License](LICENSE).

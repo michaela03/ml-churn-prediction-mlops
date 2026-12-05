@@ -1,10 +1,10 @@
-"""Unit тестове за preprocessing pipeline-а и API-то (Issue #5)."""
+"""Unit tests for the preprocessing pipeline and API (Issue #5)."""
 
 from src.preprocess import build_preprocessor
 
 
 def test_build_preprocessor_creates_transformer() -> None:
-    """Базов smoke тест, че ColumnTransformer се конструира коректно."""
+    """Basic smoke test verifying that ColumnTransformer is constructed properly."""
     preprocessor = build_preprocessor(
         numeric_features=["tenure", "MonthlyCharges", "TotalCharges"],
         categorical_features=["Contract", "InternetService"],

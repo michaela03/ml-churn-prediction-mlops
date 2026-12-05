@@ -1,8 +1,8 @@
-"""Data Preprocessing Pipeline (без Data Leakage).
+"""Data Preprocessing Pipeline (No Data Leakage).
 
 Issue #2:
-- Почистване на данните (напр. конвертиране на `TotalCharges` в числов тип).
-- Стратифицирано разделяне на Train / Validation / Test преди fit на трансформациите.
+- Clean raw data (e.g., convert `TotalCharges` to numeric).
+- Stratified Train / Validation / Test split before fitting any transformers.
 - `ColumnTransformer` + `Pipeline` (`SimpleImputer`, `StandardScaler`, `OneHotEncoder`).
 """
 
@@ -18,8 +18,8 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 def load_data(filepath: str | Path) -> pd.DataFrame:
-    """Зарежда суровия dataset от CSV файл."""
-    raise NotImplementedError("TODO (Issue #2): Имплементирай зареждането и базовото почистване.")
+    """Load raw dataset from a CSV file."""
+    raise NotImplementedError("TODO (Issue #2): Implement data loading and initial cleaning.")
 
 
 def split_data(
@@ -29,15 +29,15 @@ def split_data(
     val_size: float = 0.2,
     random_state: int = 42,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.Series, pd.Series, pd.Series]:
-    """Разделя данните на Train, Validation и Test със стратификация (stratify=y)."""
-    raise NotImplementedError("TODO (Issue #2): Имплементирай стратифицирано разделяне без Data Leakage.")
+    """Split data into Train, Validation, and Test sets using stratification (stratify=y)."""
+    raise NotImplementedError("TODO (Issue #2): Implement stratified split without data leakage.")
 
 
 def build_preprocessor(
     numeric_features: list[str],
     categorical_features: list[str],
 ) -> ColumnTransformer:
-    """Създава scikit-learn ColumnTransformer за числови и категорийни признаци."""
+    """Build a scikit-learn ColumnTransformer for numeric and categorical features."""
     numeric_pipeline = Pipeline(
         steps=[
             ("imputer", SimpleImputer(strategy="median")),
